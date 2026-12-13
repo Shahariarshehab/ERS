@@ -1,0 +1,16 @@
+target/
+dist/
+screenshots/
+docs/report-assets/
+docs/ERS_Database_Project_Report.html
+docs/ERS_Database_Project_Report.pdf
+*.iml
+.idea/
+config/db.properties
+backend/resources/config/db.properties
+backend/database/backups/*.sql
+data/
+*.log
+hs_err_pid*.log
+
+.ers-backup/

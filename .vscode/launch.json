@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run Emergency Response System",
+            "request": "launch",
+            "mainClass": "com.emergency.Main",
+            "projectName": "emergency-response-system",
+            "cwd": "${workspaceFolder}",
+            "console": "internalConsole",
+            "preLaunchTask": "Prepare Resources (Maven)",
+            "vmArgs": "-Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED"
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+# By default, the application manages an embedded local MariaDB database automatically
+# under ./data/mariadb (no XAMPP or manual SQL import required).
+#
+# To connect to an external MySQL or MariaDB server instead, copy this file to
+# <project-root>/config/db.properties (outside source control) or set ERS_DB_* env vars:
+#
+# db.mode=external
+# db.url=jdbc:mariadb://127.0.0.1:3306/ers_control_center
+# db.user=ers_app
+# db.password=CHANGE_ME

@@ -1,0 +1,27 @@
+{
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.debug.settings.console": "internalConsole",
+    "java.debug.settings.vmArgs": "-Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED",
+    "java.test.config": {
+        "vmArgs": [
+            "-Dfile.encoding=UTF-8",
+            "--enable-native-access=ALL-UNNAMED"
+        ]
+    },
+    "maven.executable.preferMavenWrapper": true,
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.patterns": {
+        "pom.xml": "mvnw, mvnw.cmd, mvnwDebug, mvnwDebug.cmd"
+    },
+    "code-runner.runInTerminal": false,
+    "code-runner.clearPreviousOutput": true,
+    "code-runner.fileDirectoryAsCwd": false,
+    "code-runner.executorMap": {
+        "java": "cd /d \"$workspaceRoot\" && mvnw.cmd javafx:run",
+        "bat": "cmd.exe /c \"$fullFileName\""
+    },
+    "code-runner.executorMapByGlob": {
+        "pom.xml": "cd /d \"$workspaceRoot\" && mvnw.cmd javafx:run"
+    }
+}
