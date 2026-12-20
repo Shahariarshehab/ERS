@@ -1,16 +1,16 @@
 # Emergency Response System
 
-A four-role classroom simulation for Dhaka Metro, Mirpur and Savar. It runs on JavaFX and MariaDB. The priority rules and route times are fictional. The program cannot contact emergency services.
+A four-role classroom simulation designed for Dhaka Metro, Mirpur, and Savar. The system uses JavaFX and MariaDB. All priority rules and route times are fictional. The application cannot contact real emergency services.
 
 ## Run on Windows
 
-Use JDK 25. Open PowerShell in the project root. Run `.\mvnw.cmd javafx:run` to start, or `.\mvnw.cmd package` to run the tests and build the JAR. The first build may need internet access to download dependencies. The VS Code launch entry still uses `com.emergency.Main`.
+Use JDK 25 and open PowerShell in the project root directory. Run `.\mvnw.cmd javafx:run` to start the application or `.\mvnw.cmd package` to run tests and build the JAR file. The first build may require an internet connection to download dependencies. The VS Code launch configuration still uses `com.emergency.Main`.
 
-The default embedded database persists under `data/mariadb`. Open one instance at a time. Close ERS normally before restarting. Tests use separate databases under `target`. For existing external installations see [the database settings](backend/resources/config/db.properties.example).
+The default embedded database is stored under `data/mariadb`. Run only one instance at a time and close ERS normally before restarting. Tests use separate databases under `target`. For existing external installations, refer to [the database settings](backend/resources/config/db.properties.example).
 
-## Sample accounts
+## Sample Accounts
 
-All 18 interactive demo accounts use `bubt1234`. Use this password only for the classroom demo.
+All 18 interactive demo accounts share the password `bubt1234`. This password is intended for classroom demonstrations only.
 
 | Role | Email |
 |---|---|
@@ -19,10 +19,10 @@ All 18 interactive demo accounts use `bubt1234`. Use this password only for the 
 | Call operator | `biplob@gmail.com` and `operator1@gmail.com` through `operator5@gmail.com` |
 | Ambulance personnel | `ambulance1@gmail.com` through `ambulance5@gmail.com` |
 
-On first launch, five vehicles receive missions and two requests wait. The crew number matches the vehicle number. Complete a mission to see the scheduler assign the next waiting case. Inteshar and User 5 start without active requests.
+On the first launch, five vehicles are assigned missions while two requests remain in the waiting queue. Each crew number corresponds to its vehicle number. Complete a mission to see the scheduler automatically assign the next waiting case. Inteshar and User 5 initially have no active requests.
 
-## Existing installations
+## Existing Installations
 
-On startup the scheduler processes waiting cases. It preserves existing assignments. The old dispatcher accounts are excluded from login and user management. Historical foreign keys remain valid. A disabled system account records new automatic assignments. No manual migration is needed for the previous ERS schema.
+During startup, the scheduler processes waiting cases while preserving existing assignments. Previous dispatcher accounts are excluded from login and user management. Historical foreign keys remain valid. A disabled system account records new automatic assignments. No manual migration is required for the previous ERS schema.
 
-The current [viva guide](docs/viva-guide.md) explains the workflow and source files. Older reports, screenshots and specifications in `docs` describe the earlier five-role version.
+The current [viva guide](docs/viva-guide.md) explains the system workflow and source files. Older reports, screenshots, and specifications in `docs` describe the previous five-role version.
