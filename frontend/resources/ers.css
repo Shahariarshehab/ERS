@@ -7,6 +7,13 @@
     -quiet: #536b78;
     -line: #d9e5e9;
     -accent: #00776f;
+    -rail-bg: #112739;
+    -rail-brand: #72e5d2;
+    -rail-muted: #c3d7df;
+    -rail-text: #d2e4ec;
+    -rail-active-bg: #20505c;
+    -rail-active-text: #ffffff;
+    -rail-line: transparent;
     -fx-background-color: -canvas;
     -fx-base: -paper;
     -fx-control-inner-background: -paper;
@@ -16,11 +23,20 @@
 .SAGE_MIST {
     -canvas: #eef3e9;
     -paper: #fcfdf7;
-    -ink: #213d32;
+    -ink: #1e372d;
     -quiet: #486757;
-    -line: #d5e3d0;
-    -accent: #36674c;
+    -line: #c8dac3;
+    -accent: #2f6349;
+    -rail-bg: #e3ece0;
+    -rail-brand: #1d4b37;
+    -rail-muted: #486757;
+    -rail-text: #1e372d;
+    -rail-active-bg: #c6dcc3;
+    -rail-active-text: #143326;
+    -rail-line: #c8dac3;
 }
+.SAGE_MIST .primary { -fx-background-color: #2f6349; }
+.SAGE_MIST .primary:hover { -fx-background-color: #234c38; }
 .DEEP_OCEAN {
     -canvas: #101722;
     -paper: #1a2433;
@@ -43,9 +59,13 @@
     -fx-border-radius: 15;
     -fx-padding: 22;
 }
-.rail { -fx-background-color: #112739; -fx-padding: 26 14; }
-.brand { -fx-text-fill: #72e5d2; -fx-padding: 0 10; }
-.railtext { -fx-text-fill: #c3d7df; -fx-padding: 0 10 12 10; }
+.rail {
+    -fx-background-color: -rail-bg;
+    -fx-border-color: transparent -rail-line transparent transparent;
+    -fx-padding: 26 14;
+}
+.brand { -fx-text-fill: -rail-brand; -fx-padding: 0 10; }
+.railtext { -fx-text-fill: -rail-muted; -fx-padding: 0 10 12 10; }
 .button, .combo-box, .text-field {
     -fx-background-color: -canvas;
     -fx-border-color: -line;
@@ -64,10 +84,10 @@
     -fx-alignment: center-left;
     -fx-padding: 12 10;
     -fx-background-color: transparent;
-    -fx-text-fill: #d2e4ec;
+    -fx-text-fill: -rail-text;
     -fx-border-color: transparent;
 }
-.nav:hover, .nav.active { -fx-background-color: #20505c; -fx-text-fill: white; }
+.nav:hover, .nav.active { -fx-background-color: -rail-active-bg; -fx-text-fill: -rail-active-text; }
 .table-view { -fx-background-color: -paper; -fx-border-color: -line; }
 .table-view .column-header, .table-view .filler { -fx-background-color: -canvas; -fx-padding: 8 2; }
 .table-view .column-header .label { -fx-text-fill: -quiet; -fx-font-size: 12px; }

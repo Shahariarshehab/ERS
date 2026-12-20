@@ -1,7 +1,9 @@
 package com.emergency;
 
 import com.emergency.Database.Row;
+import javafx.collections.ListChangeListener;
 import javafx.geometry.Point2D;
+import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Tooltip;
@@ -29,24 +31,46 @@ final class RoadMap extends Canvas {
             Map.entry("DM-MOTIJHEEL",new Point2D(593,262)));
 
     private final GraphicsContext pen = getGraphicsContext2D();
+    private final Map<Long,Point2D> nodes = new HashMap<>();
+    private final List<Row> roads;
+    private final List<Row> steps;
 
     RoadMap(Database db, List<Row> steps) throws SQLException {
         super(660,330);
-        pen.setFill(Color.web("#12293a"));
-        pen.fillRoundRect(0,0,660,330,20,20);
-        Map<Long,Point2D> nodes = new HashMap<>();
         for (var node : db.rows("SELECT node_id,node_code FROM road_nodes")) {
             nodes.put(node.id("node_id"),POINTS.get(node.text("node_code")));
         }
-        for (var road : db.rows("SELECT * FROM road_edges")) {
+        this.roads = db.rows("SELECT * FROM road_edges");
+        this.steps = steps;
+        draw(false);
+        sceneProperty().addListener((obs, oldScene, scene) -> bindTheme(scene));
+        Tooltip.install(this,new Tooltip("Illustrative network • see the table for directed road details"));
+    }
+
+    private void bindTheme(Scene scene) {
+        if (scene == null || scene.getRoot() == null) return;
+        var classes = scene.getRoot().getStyleClass();
+        draw(classes.contains("SAGE_MIST"));
+        classes.addListener((ListChangeListener<String>) change -> draw(classes.contains("SAGE_MIST")));
+    }
+
+    private void draw(boolean sageMist) {
+        pen.setFill(Color.web(sageMist ? "#eaf1e7" : "#12293a"));
+        pen.fillRoundRect(0,0,660,330,20,20);
+        if (sageMist) {
+            pen.setStroke(Color.web("#c8dac3"));
+            pen.setLineWidth(1.5);
+            pen.strokeRoundRect(1,1,658,328,20,20);
+        }
+        for (var road : roads) {
             var a = nodes.get(road.id("from_node_id"));
             var b = nodes.get(road.id("to_node_id"));
             if (a == null || b == null) continue;
             String color = switch (road.text("traffic_status")) {
-                case "BLOCKED" -> "#ff7575";
-                case "CONGESTED" -> "#dc955d";
-                case "MODERATE" -> "#978869";
-                default -> "#456071";
+                case "BLOCKED" -> sageMist ? "#b91c1c" : "#ff7575";
+                case "CONGESTED" -> sageMist ? "#c25e28" : "#dc955d";
+                case "MODERATE" -> sageMist ? "#9b7b24" : "#978869";
+                default -> sageMist ? "#8ea598" : "#456071";
             };
             line(a,b,color,2);
         }
@@ -54,14 +78,17 @@ final class RoadMap extends Canvas {
         for (var step : steps) {
             Point2D point = nodes.get(step.id("node_id"));
             if (point != null && previous != null) {
-                line(previous,point,step.text("leg").equals("TO_SCENE") ? "#51e0ce" : "#99baff",5);
+                String leg = step.text("leg").equals("TO_SCENE")
+                        ? (sageMist ? "#0f766e" : "#51e0ce")
+                        : (sageMist ? "#1d4ed8" : "#99baff");
+                line(previous,point,leg,5);
             }
             previous = point;
         }
         pen.setFont(Font.font("Segoe UI",11));
         for (var entry : POINTS.entrySet()) {
             Point2D point = entry.getValue();
-            pen.setFill(Color.web("#e1f1fb"));
+            pen.setFill(Color.web(sageMist ? "#1d382c" : "#e1f1fb"));
             pen.fillOval(point.getX()-4,point.getY()-4,8,8);
             String name = switch (entry.getKey()) {
                 case "SV-HUB" -> "SAVAR";
@@ -71,7 +98,6 @@ final class RoadMap extends Canvas {
             };
             pen.fillText(name,point.getX()-name.length()*3,point.getY()-10);
         }
-        Tooltip.install(this,new Tooltip("Illustrative network • see the table for directed road details"));
     }
 
     private void line(Point2D a, Point2D b, String color, int width) {
